@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Car Price Estimator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h2>🚗 Car Price Estimator</h2>
+    <p>Get an estimated resale value based on market data</p>
+</header>
+
+<main>
+    <div class="card">
+
+        <h3>Car Details</h3>
+
+        <div class="form-grid">
+
+            <div>
+                <label>Brand</label>
+                <select id="brand" onchange="updateModels()">
+                    <option value="">Select Brand</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Model</label>
+                <select id="model" onchange="updateEngine()">
+                    <option value="">Select Model</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Year of Manufacture</label>
+                <input id="year" type="number" placeholder="e.g. 2018">
+            </div>
+
+            <div>
+                <label>Engine Capacity (Auto)</label>
+                <input id="engine" type="number" readonly>
+                <small>Auto-filled based on model</small>
+            </div>
+
+            <div>
+                <label>Kilometers Driven</label>
+                <input id="mileage" type="number" placeholder="e.g. 65000">
+            </div>
+
+            <div>
+                <label>Fuel Type</label>
+                <select id="fuel">
+                    <option>Petrol</option>
+                    <option>Diesel</option>
+                    <option>CNG</option>
+                    <option>Electric</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Transmission</label>
+                <select id="transmission">
+                    <option>Manual</option>
+                    <option>Automatic</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Ownership</label>
+                <select id="owner">
+                    <option>first</option>
+                    <option>second</option>
+                    <option>third</option>
+                </select>
+            </div>
+
+        </div>
+
+        <button onclick="predictPrice()">Check Estimated Price</button>
+
+        <div id="output" class="output hidden"></div>
+
+        <p class="note">
+            * Price shown is an estimated market value based on historical listings.
+        </p>
+
+    </div>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
